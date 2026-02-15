@@ -1,0 +1,48 @@
+# Pi-hole Sync Configuration Example
+# Copy this file to /etc/pihole-sync.conf and edit the values below
+
+#############################################################################
+# REQUIRED SETTINGS
+#############################################################################
+
+# Primary Pi-hole container ID (on this Proxmox host)
+# Find this with: pct list
+PRIMARY_CONTAINER="100"
+
+# Backup Proxmox host IP address or hostname
+# This is the remote Proxmox host where the backup Pi-hole runs
+BACKUP_HOST="192.168.1.100"
+
+# Backup Pi-hole container ID (on the remote Proxmox host)
+# Find this with: ssh root@BACKUP_HOST pct list
+BACKUP_CONTAINER="101"
+
+#############################################################################
+# OPTIONAL SETTINGS
+#############################################################################
+
+# SSH user for remote host connections (default: root)
+# Most Proxmox installations use root, but you can change this if needed
+BACKUP_SSH_USER="root"
+
+# Log file location (default: /var/log/pihole-sync.log)
+# Ensure the directory is writable by the user running the script
+# LOG_FILE="/var/log/pihole-sync.log"
+
+# Temporary directory for sync operations (default: /tmp/pihole-sync-$$)
+# The $$ will be replaced with the process ID for unique temp directories
+# TEMP_DIR="/tmp/pihole-sync"
+
+#############################################################################
+# NOTES
+#############################################################################
+#
+# - Ensure SSH key authentication is configured between hosts
+#   Run: ssh-copy-id root@BACKUP_HOST
+#
+# - Test connectivity before running sync:
+#   ssh root@BACKUP_HOST "pct list"
+#
+# - For automated syncing, add to cron:
+#   0 2 * * * /usr/local/bin/pihole-sync.sh >> /var/log/pihole-sync.log 2>&1
+#

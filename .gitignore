@@ -1,0 +1,31 @@
+# Logs
+*.log
+/var/log/pihole-sync.log
+
+# Temporary files
+*.tmp
+*.swp
+*~
+.DS_Store
+
+# Config files with sensitive data (user-specific configurations)
+pihole-sync.conf
+*.conf
+!*.conf.example
+
+# Backup files
+*.backup
+*.bak
+*.db.backup-*
+*.db.pre-sync-*
+
+# Temporary directories
+/tmp/pihole-sync-*
+
+# Editor directories
+.vscode/
+.idea/
+*.sublime-*
+
+# System files
+Thumbs.db
